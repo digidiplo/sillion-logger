@@ -13,6 +13,18 @@ Use `python3` on systems where `python` points elsewhere, or `py -3` on Windows.
 Put your kit's hostname (shown in `discover`, ending in `.local`) or its IP
 address in `.env` as `RADAR_HOST`. It stays on your computer, not on GitHub.
 
+**0. First time only: make a virtual environment** (a private box of Python
+packages just for this project, so it can't clash with the system's Python):
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate          # your prompt now starts with (.venv)
+python -m pip install -r requirements.txt
+```
+
+In every new terminal window after that, just run `source .venv/bin/activate`.
+`.venv/` is in `.gitignore`, so it never goes to GitHub.
+
 **1. Load your settings** (once per terminal window). Copy
 `.env.example` to `.env`, fill in your real values, then:
 
