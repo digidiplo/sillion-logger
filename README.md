@@ -43,6 +43,13 @@ python logger.py discover "$RADAR_HOST" # can we talk to it?
 python logger.py live "$RADAR_HOST" --label check --seconds 60 --output check-01.csv
 ```
 
+**2b. See or change the radar's settings** (such as how high it's mounted):
+
+```sh
+python settings.py "$RADAR_HOST"                        # list every setting and its value
+python settings.py "$RADAR_HOST" "Install Height" 2.1   # change one (metres)
+```
+
 **3. Ten-minute activity run with phone alerts:**
 
 ```sh
