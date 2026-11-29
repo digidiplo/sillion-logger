@@ -49,6 +49,9 @@ python logger.py live "$RADAR_HOST" --label check --seconds 60 --output check-01
 python logger.py live "$RADAR_HOST" --label activity-01 --seconds 600 --alert --output activity-01.csv
 ```
 
+On a Mac, put `caffeinate -i` in front of the command to stop the laptop
+sleeping mid-run: `caffeinate -i python logger.py live ...`
+
 **4. Summarise the results:**
 
 ```sh

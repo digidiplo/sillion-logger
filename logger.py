@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 import math
 import os
 from pathlib import Path
+import ssl
 import time
 import urllib.parse
 import urllib.request
@@ -51,13 +52,22 @@ class Recorder:
         self.stream.flush()
 
 
+def secure_context():
+    """Trust the same certificates your Mac or PC trusts (needs: pip install truststore)."""
+    try:
+        import truststore
+        return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except ImportError:
+        return ssl.create_default_context()
+
+
 def send_telegram(text):
     """Send a Telegram message. Needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID set in the shell."""
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     chat_id = os.environ["TELEGRAM_CHAT_ID"]
     data = urllib.parse.urlencode({"chat_id": chat_id, "text": text}).encode()
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    with urllib.request.urlopen(url, data=data, timeout=15) as response:
+    with urllib.request.urlopen(url, data=data, timeout=15, context=secure_context()) as response:
         return json.load(response).get("ok", False)
 
 
