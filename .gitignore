@@ -1,0 +1,13 @@
+# Secrets: keep tokens and keys out of GitHub
+.env
+*.env
+secrets*
+
+# Recordings from real rooms stay on your computer
+*.csv
+
+# Python clutter
+__pycache__/
+*.pyc
+.venv/
+venv/
