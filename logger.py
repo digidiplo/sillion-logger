@@ -34,10 +34,13 @@ class Recorder:
 
     def record(self, signal, value=None, elapsed=None):
         if signal in ALIASES:
-            if signal in self.states and self.states[signal] == value:
+            first_report = signal not in self.states
+            if not first_report and self.states[signal] == value:
                 return
             self.states[signal] = value
-            if self.listener:
+            # The first report is the radar's state when we connected, which can be
+            # an old fall flag, so only tell the alerter about changes after that.
+            if self.listener and not first_report:
                 self.listener(signal, value)
         if elapsed is None:
             elapsed = time.monotonic() - self.start
