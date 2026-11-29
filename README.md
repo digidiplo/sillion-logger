@@ -8,6 +8,43 @@ alert through Telegram when a fall is confirmed.
 Requires Python 3.11 or later. Run these commands from the extracted folder.
 Use `python3` on systems where `python` points elsewhere, or `py -3` on Windows.
 
+## Quick commands (my setup)
+
+Put your kit's hostname (shown in `discover`, ending in `.local`) or its IP
+address in `.env` as `RADAR_HOST`. It stays on your computer, not on GitHub.
+
+**1. Load your settings** (once per terminal window). Copy
+`.env.example` to `.env`, fill in your real values, then:
+
+```sh
+set -a; source .env; set +a      # macOS/Linux: loads everything in .env
+python logger.py test-alert      # should buzz your phone
+```
+
+`.env` is listed in `.gitignore`, so your real token never reaches GitHub.
+
+**2. Check the connection** before every test session:
+
+```sh
+ping "$RADAR_HOST"                      # is the kit on the network?
+python logger.py discover "$RADAR_HOST" # can we talk to it?
+python logger.py live "$RADAR_HOST" --label check --seconds 60 --output check-01.csv
+```
+
+**3. Ten-minute activity run with phone alerts:**
+
+```sh
+python logger.py live "$RADAR_HOST" --label activity-01 --seconds 600 --alert --output activity-01.csv
+```
+
+**4. Summarise the results:**
+
+```sh
+python logger.py analyse activity-01.csv
+```
+
+Use a new filename for every run (the logger refuses to overwrite one).
+
 ## Try it now
 
 ```sh
